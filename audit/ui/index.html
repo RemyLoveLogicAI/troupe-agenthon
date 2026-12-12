@@ -7,9 +7,9 @@
 <link rel="icon" href="data:,">
 <style>
   :root {
-    --bg:#090d13; --panel:rgba(18,25,36,.82); --panel2:rgba(26,35,50,.9); --line:#243044; --line2:#34445e;
-    --fg:#eaf0f8; --dim:#93a2b8; --faint:#62718a;
-    --ok:#34d399; --warn:#fbbf24; --bad:#ff4d5e; --op:#2e8bff; --violet:#a78bfa;
+    --bg:#080c12; --panel:#10172080; --panel-solid:#0f1620; --line:#1e2a3b; --line2:#2c3c54;
+    --fg:#eef3fa; --dim:#9aa9be; --faint:#6b7b93;
+    --ok:#34d399; --warn:#fbbf24; --bad:#ff4d5e; --op:#3b95ff; --violet:#a78bfa;
     --a1:#2fd18b; --a2:#f7c948; --glow:47,209,139;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -20,250 +20,231 @@
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   html, body { height:100%; }
-  body { margin:0; color:var(--fg); font:14px/1.4 var(--sans); background:var(--bg);
-    background-image: radial-gradient(900px 420px at 12% -8%, rgba(var(--glow),.16), transparent 70%),
-                      radial-gradient(800px 380px at 100% 0%, rgba(46,139,255,.10), transparent 70%);
+  body { margin:0; color:var(--fg); font:15px/1.45 var(--sans); background:var(--bg);
+    background-image: radial-gradient(1000px 460px at 8% -10%, rgba(var(--glow),.13), transparent 70%),
+                      radial-gradient(900px 420px at 100% -5%, rgba(59,149,255,.08), transparent 70%);
     background-attachment:fixed; }
-  .app { height:100vh; min-height:620px; display:flex; flex-direction:column; gap:10px; padding:12px 18px 14px; overflow:hidden; }
+  .app { position:relative; z-index:1; height:100vh; min-height:640px; display:flex; flex-direction:column; gap:16px; padding:16px 24px 20px; overflow:hidden; }
   .ic { width:1.2em; height:1.2em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .mono { font-family:var(--mono); }
   button, select, input { font:inherit; color:var(--fg); }
   button { cursor:pointer; }
   :focus-visible { outline:2px solid var(--a1); outline-offset:2px; }
 
-  /* ---------- top bar ---------- */
-  .top { display:flex; align-items:center; gap:12px; min-height:46px; }
-  .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+  /* ---------- snow ---------- */
+  #snow { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; opacity:0; transition:opacity 1.6s ease; }
+  html[data-pack="north-pole"] #snow { opacity:1; }
+  #snow i { position:absolute; top:-16px; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(255,255,255,.6); animation:fall linear infinite; }
+  @keyframes fall { 0%{transform:translate3d(0,-4vh,0)} 100%{transform:translate3d(var(--drift),108vh,0)} }
+
+  /* ---------- header ---------- */
+  .top { display:flex; align-items:center; gap:12px; min-height:44px; }
+  .brand { display:flex; align-items:center; gap:12px; min-width:0; margin-right:6px; flex:none; }
   .logo { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#06130d;
-    background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 24px rgba(var(--glow),.35); transition:background .5s, box-shadow .5s; }
-  .logo .ic { width:24px; height:24px; stroke-width:2.2; }
-  .brand h1 { margin:0; font-size:23px; letter-spacing:.2px; font-weight:800; line-height:1.1; white-space:nowrap; }
-  .brand h1 span { color:var(--a1); transition:color .5s; }
-  .brand .sub { color:var(--dim); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .brand .sub b { color:var(--a2); font-weight:600; transition:color .5s; }
+    background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 22px rgba(var(--glow),.3); transition:background .6s; }
+  .logo .ic { width:23px; height:23px; stroke-width:2.2; }
+  .brand h1 { margin:0; font-size:23px; font-weight:800; letter-spacing:.2px; line-height:1.1; white-space:nowrap; }
+  .brand h1 span { color:var(--a1); transition:color .6s; }
+  .brand .sub { color:var(--dim); font-size:13px; white-space:nowrap; }
+  .spon { flex:none; display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 9px; border-radius:999px; border:1px solid var(--line2); background:rgba(255,255,255,.035); font-size:14.5px; white-space:nowrap; min-width:0; }
+  .spon .mk { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; flex:none; }
+  .spon .mk .ic { width:16px; height:16px; }
+  .spon.grok .mk { background:#000; border:1px solid rgba(255,255,255,.6); color:#fff; }
+  .spon.op .mk { background:linear-gradient(160deg,#4aa3ff,#1767e0); color:#fff; }
+  .spon.op.warn .mk { background:linear-gradient(160deg,#fcd34d,#d9921a); color:#1b1202; }
+  .spon b { font-weight:750; }
+  .spon .sep { color:var(--faint); }
+  .spon .v { color:var(--dim); }
+  .spon .v.mono { font-family:var(--mono); font-size:13px; }
+  .spon .st { display:inline-flex; align-items:center; gap:6px; font-weight:700; }
+  .spon .st.ok { color:var(--ok); } .spon .st.warn { color:var(--warn); } .spon .st.bad { color:var(--bad); }
   .spacer { flex:1; }
-  .chip { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; border:1px solid var(--line2);
-    background:rgba(255,255,255,.03); font-size:12.5px; font-weight:600; letter-spacing:.2px; white-space:nowrap; color:var(--dim); }
-  .chip.ok { color:var(--ok); border-color:rgba(52,211,153,.5); background:rgba(52,211,153,.08); }
-  .chip.bad { color:var(--bad); border-color:rgba(255,77,94,.55); background:rgba(255,77,94,.08); }
-  .chip.warn { color:var(--warn); border-color:rgba(251,191,36,.5); background:rgba(251,191,36,.08); }
+  .sse { flex:none; display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:1px; color:var(--ok); white-space:nowrap; }
+  .sse.bad { color:var(--bad); }
   .dot { width:9px; height:9px; border-radius:50%; background:currentColor; flex:none; }
-  .chip.ok .dot { box-shadow:0 0 0 0 currentColor; animation:pulse 1.8s infinite; }
+  .sse:not(.bad) .dot { animation:pulse 1.8s infinite; }
   @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)} 70%{box-shadow:0 0 0 9px rgba(52,211,153,0)} 100%{box-shadow:0 0 0 0 rgba(52,211,153,0)} }
-  .picker { display:flex; align-items:center; gap:8px; padding:4px; border-radius:12px; border:1px solid var(--line2); background:var(--panel); }
-  .picker select { background:#0e1520; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13.5px; font-family:var(--mono); min-width:176px; }
-  .btn { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line2); background:rgba(255,255,255,.05); border-radius:9px; padding:7px 13px;
-    font-weight:650; font-size:13.5px; transition:transform .12s, border-color .2s, background .2s; }
-  .btn:hover { border-color:var(--a1); background:rgba(var(--glow),.12); }
-  .btn:active { transform:translateY(1px); }
+  .picker { display:flex; align-items:center; gap:6px; padding:4px; border-radius:12px; border:1px solid var(--line2); background:rgba(255,255,255,.03); }
+  .picker select { background:#0c121b; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13.5px; font-family:var(--mono); min-width:160px; }
+  .btn { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line2); background:rgba(255,255,255,.05); border-radius:9px; padding:7px 14px; font-weight:700; font-size:13.5px; transition:filter .2s, border-color .2s; }
+  .btn:hover { border-color:var(--a1); }
   .btn.primary { background:linear-gradient(135deg,var(--a1),var(--a2)); color:#07120d; border-color:transparent; }
   .btn.primary:hover { filter:brightness(1.08); }
-  .btn.icon { padding:7px 9px; position:relative; }
-  .btn.icon .keydot { position:absolute; top:3px; right:3px; width:8px; height:8px; border-radius:50%; background:var(--ok); display:none; }
+  .btn.icon { padding:8px 10px; position:relative; background:rgba(255,255,255,.03); }
+  .btn.icon .keydot { position:absolute; top:4px; right:4px; width:8px; height:8px; border-radius:50%; background:var(--ok); display:none; }
   .btn.icon.has .keydot { display:block; }
-  .btn:disabled { opacity:.45; cursor:not-allowed; }
   .popwrap { position:relative; }
-  .pop { position:absolute; right:0; top:calc(100% + 8px); z-index:30; width:340px; padding:14px; border-radius:12px;
-    background:#0f1622; border:1px solid var(--line2); box-shadow:0 18px 50px rgba(0,0,0,.6); }
+  .pop { position:absolute; right:0; top:calc(100% + 8px); z-index:30; width:340px; padding:16px; border-radius:12px; background:#0f1622; border:1px solid var(--line2); box-shadow:0 18px 50px rgba(0,0,0,.6); }
   .pop h3 { margin:0 0 8px; font-size:13px; }
   .pop p { margin:8px 0 0; color:var(--dim); font-size:12.5px; }
   .pop input { width:100%; background:#0a0f17; border:1px solid var(--line2); border-radius:8px; padding:8px 10px; font-family:var(--mono); font-size:13px; }
   .pop .row { display:flex; gap:8px; margin-top:8px; }
 
-  /* ---------- integration badges ---------- */
-  .integr { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .badge { display:flex; align-items:center; gap:14px; padding:9px 16px; border-radius:14px; border:1px solid var(--line2); background:var(--panel); position:relative; overflow:hidden; min-width:0; }
-  .badge::before { content:""; position:absolute; inset:0; opacity:.9; pointer-events:none; }
-  .badge.grok::before { background:linear-gradient(100deg, rgba(255,255,255,.10), rgba(var(--glow),.10) 55%, transparent); }
-  .badge.op::before { background:linear-gradient(100deg, rgba(46,139,255,.22), rgba(46,139,255,.06) 55%, transparent); }
-  .badge.grok { border-color:rgba(255,255,255,.28); }
-  .badge.op { border-color:rgba(46,139,255,.6); }
-  .badge.op.warn { border-color:rgba(251,191,36,.7); }
-  .badge.op.warn::before { background:linear-gradient(100deg, rgba(251,191,36,.18), transparent 60%); }
-  .badge > * { position:relative; }
-  .mark { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; flex:none; }
-  .grok .mark { background:#000; border:1px solid rgba(255,255,255,.55); color:#fff; box-shadow:0 0 18px rgba(255,255,255,.18); }
-  .op .mark { background:linear-gradient(160deg,#4aa3ff,#1767e0); color:#fff; box-shadow:0 0 18px rgba(46,139,255,.5); }
-  .op.warn .mark { background:linear-gradient(160deg,#fcd34d,#d9921a); color:#1b1202; box-shadow:0 0 18px rgba(251,191,36,.4); }
-  .mark .ic { width:26px; height:26px; }
-  .bt { min-width:0; flex:1; }
-  .bt .t { font-size:18px; font-weight:800; letter-spacing:.2px; line-height:1.15; display:flex; align-items:center; gap:10px; }
-  .bt .t small { font-size:11px; font-weight:700; letter-spacing:.9px; padding:2px 8px; border-radius:6px; border:1px solid currentColor; opacity:.9; }
-  .bt .s { margin-top:3px; font-size:13px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .bt .s b { color:var(--fg); font-weight:650; }
-  .bt .st { margin-top:3px; font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .st.ok { color:var(--ok); } .st.warn { color:var(--warn); } .st.bad { color:var(--bad); }
-  .st .dot { width:8px; height:8px; }
-  .bstat { display:flex; gap:14px; flex:none; }
-  .bstat div { text-align:center; padding-left:14px; border-left:1px solid var(--line2); }
-  .bstat b { display:block; font-size:21px; line-height:1.1; font-variant-numeric:tabular-nums; }
-  .bstat span { font-size:11px; color:var(--dim); letter-spacing:.6px; text-transform:uppercase; white-space:nowrap; }
+  /* ---------- hero spotlight ---------- */
+  .hero { display:flex; flex-direction:column; gap:10px; }
+  .spot { position:relative; display:flex; align-items:center; gap:20px; padding:16px 22px; min-height:92px; border-radius:18px; overflow:hidden;
+    border:1px solid var(--line2); background:linear-gradient(100deg, rgba(var(--glow),.10), rgba(255,255,255,.02) 60%), var(--panel-solid);
+    box-shadow:0 10px 40px rgba(0,0,0,.35); transition:border-color .4s, box-shadow .4s, background .4s; }
+  .spot::before { content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--line2); transition:background .4s; }
+  .spot .kicker { position:absolute; top:12px; left:26px; font-size:11px; font-weight:800; letter-spacing:2px; color:var(--faint); }
+  .spot .big { margin-left:4px; display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; padding-top:14px; }
+  .spot .l1 { font-size:27px; font-weight:850; letter-spacing:.3px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .spot .l2 { font-size:16px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .spot .l2 b { color:var(--fg); font-weight:700; }
+  .spot time { font:13px var(--mono); color:var(--dim); align-self:flex-start; margin-top:2px; }
+  .spot.ok { border-color:rgba(52,211,153,.55); } .spot.ok::before { background:var(--ok); } .spot.ok .l1 { color:#7ff0bf; }
+  .spot.warn { border-color:rgba(251,191,36,.55); } .spot.warn::before { background:var(--warn); } .spot.warn .l1 { color:#ffd66e; }
+  .spot.info { border-color:rgba(var(--glow),.6); } .spot.info::before { background:var(--a1); } .spot.info .l1 { color:var(--fg); }
+  .spot.bad { border-color:var(--bad); background:linear-gradient(100deg, rgba(255,77,94,.34), rgba(110,10,26,.30) 70%), #1a0a0f;
+    box-shadow:0 0 50px rgba(255,77,94,.45), inset 0 0 0 1px rgba(255,77,94,.35); }
+  .spot.bad::before { background:var(--bad); }
+  .spot.bad .l1 { color:#fff; font-size:30px; letter-spacing:.8px; }
+  .spot.bad .l2 { color:#ffd9dc; } .spot.bad .kicker { color:#ffb4bb; }
+  .spot.arrive .big { animation:spotin .55s ease-out 1; }
+  .spot.arrive::after { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; animation:spotglow 1.1s ease-out 1; }
+  @keyframes spotin { 0%{opacity:0; transform:translateY(8px)} 100%{opacity:1; transform:none} }
+  @keyframes spotglow { 0%{box-shadow:inset 0 0 0 3px currentColor; opacity:.7} 100%{box-shadow:inset 0 0 0 0 currentColor; opacity:0} }
+  .spot.ok::after { color:rgba(52,211,153,.9); } .spot.bad::after { color:rgba(255,77,94,1); } .spot.warn::after { color:rgba(251,191,36,.9); } .spot.info::after { color:rgba(var(--glow),.9); }
+  .trapx { display:inline-flex; align-items:center; gap:6px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.4); color:#fff; border-radius:9px; padding:6px 11px; font-weight:700; font-size:12.5px; flex:none; }
 
-  /* ---------- pipeline ---------- */
-  .pipe { display:flex; align-items:stretch; gap:0; }
-  .stage { flex:1; min-width:0; position:relative; padding:9px 12px 10px; border-radius:13px; border:1px solid var(--line); background:var(--panel);
-    transition:border-color .35s, background .35s, box-shadow .35s, opacity .35s; }
-  .stage .n { position:absolute; top:-9px; left:12px; font:700 11px var(--mono); padding:1px 8px; border-radius:999px; background:#0b111a; border:1px solid var(--line2); color:var(--dim); }
-  .stage .h { display:flex; align-items:center; gap:8px; margin-top:2px; }
-  .stage .h .ic { width:22px; height:22px; color:var(--dim); transition:color .35s; }
-  .stage .h b { font-size:15px; font-weight:750; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .stage .d { margin-top:2px; color:var(--dim); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .stage .tag { margin-top:6px; display:inline-block; font:700 11px var(--mono); letter-spacing:.8px; padding:2px 8px; border-radius:6px; color:var(--faint); border:1px solid var(--line); }
-  .stage.brand-grok { border-top:2px solid rgba(255,255,255,.55); }
-  .stage.brand-op { border-top:2px solid var(--op); }
-  .stage.s-ok { border-color:rgba(52,211,153,.7); background:linear-gradient(180deg, rgba(52,211,153,.16), rgba(52,211,153,.04)); box-shadow:0 0 22px rgba(52,211,153,.28), inset 0 0 0 1px rgba(52,211,153,.18); }
-  .stage.s-ok .h .ic { color:var(--ok); } .stage.s-ok .tag { color:var(--ok); border-color:rgba(52,211,153,.5); }
-  .stage.s-warn { border-color:rgba(251,191,36,.8); background:linear-gradient(180deg, rgba(251,191,36,.18), rgba(251,191,36,.04)); box-shadow:0 0 22px rgba(251,191,36,.28); }
-  .stage.s-warn .h .ic { color:var(--warn); } .stage.s-warn .tag { color:var(--warn); border-color:rgba(251,191,36,.55); }
-  .stage.s-bad { border-color:var(--bad); background:linear-gradient(180deg, rgba(255,77,94,.34), rgba(255,77,94,.10)); box-shadow:0 0 34px rgba(255,77,94,.65), inset 0 0 0 1px rgba(255,77,94,.5); animation:shake .55s 1, throb 1.1s .55s 3; }
-  .stage.s-bad .h .ic { color:#ff8591; } .stage.s-bad .tag { color:#fff; background:var(--bad); border-color:var(--bad); }
-  .stage.s-bad.still { animation:none; }
-  .stage.s-info { border-color:rgba(var(--glow),.8); background:linear-gradient(180deg, rgba(var(--glow),.18), rgba(var(--glow),.04)); box-shadow:0 0 22px rgba(var(--glow),.28); }
-  .stage.s-info .h .ic { color:var(--a1); } .stage.s-info .tag { color:var(--a1); border-color:rgba(var(--glow),.55); }
-  .stage.s-skip { opacity:.45; }
-  .stage.flash { animation:flash .8s 1; }
-  @keyframes flash { 0%{transform:scale(1)} 35%{transform:scale(1.035)} 100%{transform:scale(1)} }
-  @keyframes shake { 0%,100%{transform:translateX(0)} 15%{transform:translateX(-7px)} 30%{transform:translateX(6px)} 45%{transform:translateX(-5px)} 60%{transform:translateX(4px)} 80%{transform:translateX(-2px)} }
-  @keyframes throb { 0%,100%{box-shadow:0 0 34px rgba(255,77,94,.65)} 50%{box-shadow:0 0 52px rgba(255,77,94,.95)} }
-  .arrow { width:22px; flex:none; display:grid; place-items:center; color:var(--dim); }
-  .arrow .ic { width:18px; height:18px; stroke-width:2.4; }
-
-  /* ---------- decision strip ---------- */
-  .decision { display:flex; align-items:center; gap:12px; padding:8px 14px; border-radius:11px; border:1px solid var(--line2); background:var(--panel2); min-height:40px; transition:border-color .3s, background .3s; }
-  .decision .lab { font:800 11px var(--sans); letter-spacing:1.2px; padding:3px 9px; border-radius:6px; background:rgba(255,255,255,.08); color:var(--dim); white-space:nowrap; }
-  .decision .tx { flex:1; min-width:0; font-size:14.5px; font-weight:560; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .decision time { font:12.5px var(--mono); color:var(--dim); }
-  .decision.ok { border-color:rgba(52,211,153,.55); } .decision.ok .lab { background:var(--ok); color:#04120b; }
-  .decision.warn { border-color:rgba(251,191,36,.6); } .decision.warn .lab { background:var(--warn); color:#1a1203; }
-  .decision.bad { border-color:rgba(255,77,94,.7); background:rgba(255,77,94,.10); } .decision.bad .lab { background:var(--bad); color:#fff; }
-  .decision.info { border-color:rgba(var(--glow),.55); } .decision.info .lab { background:var(--a1); color:#05120c; }
-
-  /* ---------- coal trap banner ---------- */
-  .trap { display:flex; align-items:center; gap:16px; padding:10px 16px; border-radius:13px; border:2px solid var(--bad);
-    background:linear-gradient(100deg, rgba(255,77,94,.30), rgba(120,12,28,.35)); box-shadow:0 0 36px rgba(255,77,94,.4);
-    animation:trapin .5s 1; }
-  @keyframes trapin { 0%{transform:translateY(-10px);opacity:0} 100%{transform:none;opacity:1} }
-  .trap-ic { width:44px; height:44px; border-radius:50%; background:var(--bad); color:#fff; display:grid; place-items:center; flex:none; }
-  .trap-ic .ic { width:26px; height:26px; }
-  .trap-main { flex:1; min-width:0; }
-  .trap-title { font-size:20px; font-weight:900; letter-spacing:1.2px; color:#fff; display:flex; align-items:center; gap:12px; }
-  .trap-title .code { font:700 13px var(--mono); letter-spacing:0; background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:2px 8px; }
-  .trap-meta { font-size:13.5px; color:#ffd5d9; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .trap-meta b { color:#fff; }
-  .trap-ctx { font:12.5px var(--mono); color:#ffb4bb; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .trap-badges { display:flex; flex-direction:column; gap:5px; flex:none; }
-  .trap-badges span { font:800 11.5px var(--sans); letter-spacing:.8px; padding:4px 10px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.4); color:#fff; display:inline-flex; align-items:center; gap:6px; }
-  .trap-x { background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.35); border-radius:9px; width:34px; height:34px; display:grid; place-items:center; flex:none; }
-  .trap-x:hover { background:rgba(0,0,0,.6); }
+  /* ---------- stepper ---------- */
+  .stepper { display:flex; align-items:stretch; padding:0 2px; }
+  .step { flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.025); transition:border-color .35s, background .35s, box-shadow .35s, opacity .35s; }
+  .step .num { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; flex:none; font:800 13px var(--mono); color:var(--dim); border:1.5px solid var(--line2); transition:all .35s; }
+  .step .nm { min-width:0; flex:1; }
+  .step .nm b { display:block; font-size:15.5px; font-weight:750; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .step .nm span { display:block; font-size:12px; font-weight:800; letter-spacing:1px; color:var(--faint); text-transform:uppercase; margin-top:1px; }
+  .step.s-ok { border-color:rgba(52,211,153,.65); background:rgba(52,211,153,.10); box-shadow:0 0 20px rgba(52,211,153,.22); }
+  .step.s-ok .num { background:var(--ok); border-color:var(--ok); color:#04120b; } .step.s-ok .nm span { color:var(--ok); }
+  .step.s-warn { border-color:rgba(251,191,36,.75); background:rgba(251,191,36,.11); box-shadow:0 0 20px rgba(251,191,36,.22); }
+  .step.s-warn .num { background:var(--warn); border-color:var(--warn); color:#1a1203; } .step.s-warn .nm span { color:var(--warn); }
+  .step.s-info { border-color:rgba(var(--glow),.7); background:rgba(var(--glow),.10); box-shadow:0 0 20px rgba(var(--glow),.22); }
+  .step.s-info .num { background:var(--a1); border-color:var(--a1); color:#05120c; } .step.s-info .nm span { color:var(--a1); }
+  .step.s-bad { border-color:var(--bad); background:rgba(255,77,94,.18); box-shadow:0 0 30px rgba(255,77,94,.55); }
+  .step.s-bad .num { background:var(--bad); border-color:var(--bad); color:#fff; } .step.s-bad .nm span { color:#ff9aa4; }
+  .step.s-skip { opacity:.42; }
+  .step.active { animation:steppulse .9s ease-out 1; }
+  .step.s-bad.active { animation:steppulse-bad .9s ease-out 1, shake .5s 1; }
+  @keyframes steppulse { 0%{transform:scale(1)} 40%{transform:scale(1.045); filter:brightness(1.35)} 100%{transform:scale(1)} }
+  @keyframes steppulse-bad { 0%{transform:scale(1)} 40%{transform:scale(1.06); filter:brightness(1.4)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{margin-left:0} 20%{margin-left:-6px} 40%{margin-left:5px} 60%{margin-left:-3px} 80%{margin-left:2px} }
+  .link { position:relative; width:46px; flex:none; display:flex; align-items:center; }
+  .link::before { content:""; position:absolute; left:4px; right:4px; height:3px; border-radius:3px; background:var(--line2); transition:background .4s, box-shadow .4s; }
+  .link::after { content:""; position:absolute; top:50%; left:0; width:14px; height:8px; margin-top:-4px; border-radius:8px; opacity:0; }
+  .link.lit-ok::before { background:rgba(52,211,153,.8); box-shadow:0 0 10px rgba(52,211,153,.6); }
+  .link.lit-bad::before { background:rgba(255,77,94,.85); box-shadow:0 0 10px rgba(255,77,94,.6); }
+  .link.lit-warn::before { background:rgba(251,191,36,.8); box-shadow:0 0 10px rgba(251,191,36,.5); }
+  .link.lit-info::before { background:rgba(var(--glow),.8); box-shadow:0 0 10px rgba(var(--glow),.5); }
+  .link.run::after { opacity:1; animation:travel .5s ease-in-out 1 forwards; }
+  .link.run-ok::after { background:#b9ffdf; box-shadow:0 0 14px 4px rgba(52,211,153,.95); }
+  .link.run-bad::after { background:#ffd0d5; box-shadow:0 0 16px 5px rgba(255,77,94,1); }
+  .link.run-warn::after { background:#ffeab0; box-shadow:0 0 14px 4px rgba(251,191,36,.9); }
+  .link.run-info::after { background:#fff; box-shadow:0 0 14px 4px rgba(var(--glow),.9); }
+  @keyframes travel { 0%{left:0; opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{left:calc(100% - 14px); opacity:0} }
 
   /* ---------- main ---------- */
-  .main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,27fr) minmax(0,23fr); gap:12px; }
-  .col { min-height:0; display:flex; flex-direction:column; gap:12px; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column; min-height:0; min-width:0; backdrop-filter:blur(6px); }
-  .ph { display:flex; align-items:center; gap:10px; padding:10px 14px 8px; flex:none; }
-  .ph h2 { margin:0; font-size:12.5px; letter-spacing:1.3px; text-transform:uppercase; color:var(--dim); font-weight:800; }
-  .ph .cnt { font:700 11.5px var(--mono); padding:1px 8px; border-radius:999px; background:rgba(255,255,255,.07); color:var(--fg); }
-  .ph .right { margin-left:auto; color:var(--faint); font-size:12px; white-space:nowrap; }
-  .body { overflow:auto; padding:2px 12px 12px; min-height:0; flex:1; scrollbar-width:thin; scrollbar-color:#2b3a52 transparent; }
-  .castp { flex:1 1 auto; min-height:190px; } .leasep { flex:0 1 auto; min-height:170px; max-height:300px; }
-  .cast { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .card { border:1px solid var(--line); background:rgba(255,255,255,.025); border-radius:11px; padding:8px 10px; min-width:0; }
-  .card .r1 { display:flex; align-items:center; gap:9px; min-width:0; }
-  .av { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex:none; font-size:17px; line-height:1;
-    background:linear-gradient(145deg, rgba(var(--glow),.28), rgba(255,255,255,.05)); border:1px solid rgba(var(--glow),.4); font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",var(--sans); }
-  .card .nm { font-weight:750; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .card .rl { color:var(--dim); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .card .nmw { min-width:0; flex:1; display:flex; align-items:baseline; gap:8px; }
-  .card .nmw .nm { flex:none; max-width:70%; }
-  .tagb { font:800 10px var(--sans); letter-spacing:.7px; padding:3px 7px; border-radius:6px; white-space:nowrap; flex:none; }
-  .tagb.zero { background:rgba(255,255,255,.10); color:#fff; border:1px solid rgba(255,255,255,.4); }
-  .tagb.vault { background:rgba(46,139,255,.2); color:#8ec2ff; border:1px solid rgba(46,139,255,.7); }
-  .tagb.scoped { background:rgba(var(--glow),.12); color:var(--a1); border:1px solid rgba(var(--glow),.5); }
+  .main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,11fr) minmax(0,12fr); gap:18px; }
+  .col { min-height:0; display:flex; flex-direction:column; gap:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; display:flex; flex-direction:column; min-height:0; min-width:0; backdrop-filter:blur(6px); }
+  .ph { display:flex; align-items:baseline; gap:10px; padding:16px 20px 10px; flex:none; }
+  .ph h2 { margin:0; font-size:13px; letter-spacing:1.6px; text-transform:uppercase; color:var(--dim); font-weight:800; }
+  .ph .right { margin-left:auto; color:var(--faint); font-size:12.5px; font-family:var(--mono); }
+  .body { overflow:auto; padding:2px 16px 16px; min-height:0; flex:1; scrollbar-width:thin; scrollbar-color:#2b3a52 transparent; }
+  .castp { flex:1 1 auto; min-height:180px; }
+  .leasep { flex:0 0 auto; }
+  .cast { display:flex; flex-direction:column; gap:6px; }
+  .card { display:flex; align-items:center; gap:14px; padding:9px 12px; border-radius:12px; transition:background .2s; }
+  .card:hover { background:rgba(255,255,255,.035); }
+  .av { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; flex:none; font-size:19px; line-height:1;
+    background:linear-gradient(145deg, rgba(var(--glow),.24), rgba(255,255,255,.04)); border:1px solid rgba(var(--glow),.35);
+    font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",var(--sans); }
+  .card .nm { font-weight:750; font-size:16px; white-space:nowrap; }
+  .card .rl { color:var(--dim); font-size:13.5px; margin-left:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card .who { flex:1; min-width:0; display:flex; align-items:baseline; }
+  .tagb { font:800 12px var(--sans); letter-spacing:.8px; padding:5px 11px; border-radius:999px; white-space:nowrap; flex:none; }
+  .tagb.zero { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.35); }
+  .tagb.vault { background:rgba(59,149,255,.16); color:#9cc9ff; border:1px solid rgba(59,149,255,.6); }
+  .tagb.scoped { background:rgba(var(--glow),.10); color:var(--a1); border:1px solid rgba(var(--glow),.45); }
   .tagb.warn { background:rgba(251,191,36,.12); color:var(--warn); border:1px solid rgba(251,191,36,.5); }
-  .card .r2 { margin-top:6px; display:flex; align-items:center; gap:8px; font:12px var(--mono); color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .card .r2 b { color:var(--fg); font-weight:600; }
-  .card .r2 .st2 { margin-left:auto; }
-  .empty { color:var(--dim); font-size:13px; padding:10px 4px; }
-  .empty code { font:12px var(--mono); color:var(--a1); }
+  .empty { color:var(--dim); font-size:14px; padding:10px 6px; }
 
-  .lease { border:1px solid var(--line); background:rgba(255,255,255,.025); border-radius:11px; padding:8px 11px; margin-bottom:8px; }
-  .lease.dead { opacity:.62; }
-  .lease .l1 { display:flex; align-items:center; gap:10px; }
-  .lease .ag { font-weight:750; font-size:14.5px; }
-  .lease .id { font:12px var(--mono); color:var(--dim); }
-  .lease .grow { flex:1; }
-  .status { font:800 10.5px var(--sans); letter-spacing:.8px; padding:3px 8px; border-radius:6px; }
-  .status.active { background:rgba(52,211,153,.16); color:var(--ok); border:1px solid rgba(52,211,153,.5); }
-  .status.revoked { background:rgba(255,77,94,.14); color:#ff8591; border:1px solid rgba(255,77,94,.5); }
-  .status.expired { background:rgba(255,255,255,.07); color:var(--dim); border:1px solid var(--line2); }
-  .kill { display:inline-flex; align-items:center; gap:6px; background:rgba(255,77,94,.12); border:1px solid rgba(255,77,94,.65); color:#ff8591; border-radius:8px; padding:5px 11px; font-weight:750; font-size:12.5px; }
+  .lease { padding:6px 6px 4px; }
+  .lease + .lease { border-top:1px solid var(--line); margin-top:10px; padding-top:14px; }
+  .lease.dead { opacity:.7; }
+  .lease .l1 { display:flex; align-items:center; gap:12px; }
+  .lease .ag { font-weight:800; font-size:19px; }
+  .lease .aid { color:var(--dim); font-size:14px; }
+  .grow { flex:1; }
+  .status { font:800 11.5px var(--sans); letter-spacing:1px; padding:4px 10px; border-radius:999px; }
+  .status.active { background:rgba(52,211,153,.14); color:var(--ok); border:1px solid rgba(52,211,153,.5); }
+  .status.revoked { background:rgba(255,77,94,.13); color:#ff8591; border:1px solid rgba(255,77,94,.5); }
+  .status.expired { background:rgba(255,255,255,.06); color:var(--dim); border:1px solid var(--line2); }
+  .kill { display:inline-flex; align-items:center; gap:7px; background:rgba(255,77,94,.12); border:1px solid rgba(255,77,94,.65); color:#ff8591; border-radius:10px; padding:7px 14px; font-weight:750; font-size:13.5px; }
   .kill:hover { background:var(--bad); color:#fff; }
   .kill:disabled { opacity:.4; cursor:not-allowed; }
-  .bars { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:7px; }
-  .bar .bl { display:flex; justify-content:space-between; font:12px var(--mono); color:var(--dim); margin-bottom:3px; }
-  .bar .bl b { color:var(--fg); }
+  .big-num { display:flex; align-items:flex-end; gap:28px; margin:10px 0 8px; }
+  .big-num .n { display:flex; align-items:baseline; gap:8px; }
+  .big-num .n b { font-size:38px; font-weight:850; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.5px; }
+  .big-num .n b.low { color:var(--warn); } .big-num .n b.crit { color:var(--bad); }
+  .big-num .n span { color:var(--dim); font-size:14px; }
+  .bars { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
   .track { height:8px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
-  .fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--a1),var(--a2)); transition:width .9s linear, background .3s; }
+  .fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--a1),var(--a2)); transition:width .9s linear; }
   .fill.low { background:var(--warn); } .fill.crit { background:var(--bad); }
-  .lease .why { margin-top:5px; font-size:12.5px; color:var(--dim); }
-  .bg { border-top:1px dashed var(--line2); margin-top:4px; padding-top:8px; }
-  .bgc { border:1px solid rgba(167,139,250,.5); background:rgba(167,139,250,.08); border-radius:11px; padding:8px 11px; margin-bottom:8px; }
-  .bgc .row { display:flex; gap:8px; margin-top:6px; }
-  .approve { background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.6); color:var(--ok); border-radius:8px; padding:5px 11px; font-weight:750; font-size:12.5px; }
+  .lease .why { margin-top:6px; font-size:14px; color:var(--dim); }
+  .bg { border-top:1px solid var(--line); margin-top:12px; padding-top:12px; }
+  .bg h3 { margin:0 0 8px; font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:var(--violet); }
+  .bgc { border:1px solid rgba(167,139,250,.5); background:rgba(167,139,250,.07); border-radius:12px; padding:10px 14px; margin-bottom:8px; }
+  .bgc .row { display:flex; gap:8px; margin-top:8px; }
+  .approve { background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.6); color:var(--ok); border-radius:9px; padding:6px 12px; font-weight:750; font-size:13px; }
   .approve:hover { background:var(--ok); color:#04120b; }
 
-  /* ---------- audit stream ---------- */
-  .stream { flex:1; min-height:0; }
-  .ev { border:1px solid var(--line); border-left:4px solid var(--line2); background:rgba(255,255,255,.025); border-radius:10px; padding:7px 11px; margin-bottom:7px; }
-  .ev.fresh { animation:evin .6s 1; }
-  @keyframes evin { 0%{transform:translateY(-8px);opacity:0;background:rgba(var(--glow),.25)} 100%{transform:none;opacity:1} }
-  .ev .e1 { display:flex; align-items:center; gap:10px; min-width:0; }
-  .ev .ag { font-weight:750; font-size:14px; white-space:nowrap; }
-  .ev .rq { font:13px var(--mono); color:var(--fg); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .ev .cd { font:800 13px var(--mono); padding:1px 8px; border-radius:6px; background:rgba(255,255,255,.07); }
-  .ev time { font:12px var(--mono); color:var(--dim); white-space:nowrap; }
-  .ev .e2 { margin-top:3px; font-size:12.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .pill { font:800 11px var(--sans); letter-spacing:.9px; padding:3px 9px; border-radius:6px; min-width:76px; text-align:center; flex:none; }
-  .ev.k-mint { border-left-color:var(--a1); } .k-mint .pill { background:rgba(var(--glow),.18); color:var(--a1); border:1px solid rgba(var(--glow),.55); }
-  .ev.k-allow { border-left-color:var(--ok); } .k-allow .pill { background:rgba(52,211,153,.16); color:var(--ok); border:1px solid rgba(52,211,153,.55); } .k-allow .cd { color:var(--ok); }
-  .ev.k-deny { border-left-color:var(--warn); } .k-deny .pill { background:rgba(251,191,36,.16); color:var(--warn); border:1px solid rgba(251,191,36,.55); } .k-deny .cd { color:var(--warn); }
-  .ev.k-trap { border-left-color:var(--bad); background:rgba(255,77,94,.09); } .k-trap .pill { background:var(--bad); color:#fff; border:1px solid var(--bad); } .k-trap .cd { color:#fff; background:var(--bad); }
-  .ev.k-revoke { border-left-color:#ff8591; } .k-revoke .pill { background:rgba(255,77,94,.14); color:#ff8591; border:1px solid rgba(255,77,94,.5); }
-  .ev.k-expire { border-left-color:var(--faint); } .k-expire .pill { background:rgba(255,255,255,.07); color:var(--dim); border:1px solid var(--line2); }
-  .ev.k-swap { border-left-color:var(--a2); } .k-swap .pill { background:rgba(255,255,255,.08); color:var(--a2); border:1px solid var(--a2); }
-  .ev.k-bg { border-left-color:var(--violet); } .k-bg .pill { background:rgba(167,139,250,.16); color:var(--violet); border:1px solid rgba(167,139,250,.55); }
+  /* ---------- timeline ---------- */
+  .tl { position:relative; padding-left:22px; }
+  .tl::before { content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--line2); border-radius:2px; }
+  .ev { position:relative; padding:10px 14px 10px 16px; border-radius:12px; margin-bottom:4px; }
+  .ev::before { content:""; position:absolute; left:-21px; top:17px; width:12px; height:12px; border-radius:50%; background:var(--line2); border:2px solid var(--bg); }
+  .ev.fresh { animation:slidein .55s cubic-bezier(.2,.8,.2,1) 1; }
+  @keyframes slidein { 0%{opacity:0; transform:translateX(28px)} 100%{opacity:1; transform:none} }
+  .ev .e1 { display:flex; align-items:center; gap:12px; min-width:0; }
+  .pill { font:800 11.5px var(--sans); letter-spacing:1px; padding:4px 10px; border-radius:7px; min-width:86px; text-align:center; flex:none; }
+  .ev .ti { font-size:16px; font-weight:750; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ev .cd { font:800 14px var(--mono); padding:2px 9px; border-radius:7px; background:rgba(255,255,255,.07); }
+  .ev time { font:12.5px var(--mono); color:var(--faint); white-space:nowrap; }
+  .ev .e2 { margin-top:3px; padding-left:98px; font-size:14px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .k-mint::before { background:var(--a1); } .k-mint .pill { background:rgba(var(--glow),.16); color:var(--a1); border:1px solid rgba(var(--glow),.5); }
+  .k-allow::before { background:var(--ok); } .k-allow .pill { background:rgba(52,211,153,.14); color:var(--ok); border:1px solid rgba(52,211,153,.5); } .k-allow .cd { color:var(--ok); }
+  .k-deny::before { background:var(--warn); } .k-deny .pill { background:rgba(251,191,36,.14); color:var(--warn); border:1px solid rgba(251,191,36,.5); } .k-deny .cd { color:var(--warn); }
+  .k-trap { background:rgba(255,77,94,.10); } .k-trap::before { background:var(--bad); box-shadow:0 0 10px var(--bad); } .k-trap .pill { background:var(--bad); color:#fff; } .k-trap .cd { color:#fff; background:var(--bad); } .k-trap .ti { color:#ffb4bb; }
+  .k-revoke::before { background:#ff8591; } .k-revoke .pill { background:rgba(255,77,94,.12); color:#ff8591; border:1px solid rgba(255,77,94,.45); }
+  .k-expire::before { background:var(--faint); } .k-expire .pill { background:rgba(255,255,255,.06); color:var(--dim); border:1px solid var(--line2); }
+  .k-swap::before { background:var(--a2); } .k-swap .pill { background:rgba(255,255,255,.06); color:var(--a2); border:1px solid var(--a2); }
+  .k-bg::before { background:var(--violet); } .k-bg .pill { background:rgba(167,139,250,.14); color:var(--violet); border:1px solid rgba(167,139,250,.5); }
+  .tl:has(.empty)::before, .tl.no-line::before { display:none; }
 
-  .toast { position:fixed; right:22px; bottom:18px; z-index:50; max-width:520px; padding:10px 16px; border-radius:11px; font-weight:650; font-size:13.5px;
+  .toast { position:fixed; right:24px; bottom:20px; z-index:50; max-width:520px; padding:11px 18px; border-radius:12px; font-weight:650; font-size:14px;
     background:#101826; border:1px solid var(--line2); box-shadow:0 12px 40px rgba(0,0,0,.55); opacity:0; transform:translateY(10px); transition:opacity .25s, transform .25s; pointer-events:none; }
   .toast.show { opacity:1; transform:none; }
   .toast.err { border-color:var(--bad); color:#ffb4bb; }
 
   @media (max-width:1100px) {
     .app { height:auto; overflow:visible; }
-    .integr, .main { grid-template-columns:1fr; }
-    .pipe { flex-wrap:wrap; gap:8px; } .arrow { display:none; } .stage { flex:1 1 30%; }
-    .top { flex-wrap:wrap; } .bstat { display:none; }
-    .col { min-height:auto; } .panel { max-height:520px; }
+    .top { flex-wrap:wrap; } .main { grid-template-columns:1fr; }
+    .stepper { flex-wrap:wrap; gap:8px; } .link { display:none; } .step { flex:1 1 40%; }
+    .spot .l1 { font-size:21px; white-space:normal; }
   }
-  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } #snow { display:none; } }
 </style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M9.5 16.5h5"/><path d="M2 12.5v3M22 12.5v3"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.4"/></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
-    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 2v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-2z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.4.9 2.2 1.8 2.6C11 9.5 10.8 6 12 3z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.7 12.2l2.5 2.5 4.3-4.6"/></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 6h16M4 18h16"/><path d="M7 6v12M17 6v12"/><path d="M7 10l10 4"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
-    <symbol id="i-db2" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   </defs>
 </svg>
 
@@ -273,14 +254,20 @@
       <div class="logo"><svg class="ic"><use href="#i-gate"/></svg></div>
       <div style="min-width:0">
         <h1>TROUPE <span>·</span> Turnstile</h1>
-        <div class="sub">Live Audit Board · <b id="packTitle">loading pack…</b></div>
+        <div class="sub" id="packTitle">Live Audit Board</div>
       </div>
     </div>
+    <div class="spon grok" id="grokPill">
+      <span class="mk"><svg class="ic"><use href="#i-bot"/></svg></span>
+      <b>Grok Bot</b><span class="sep">·</span><span class="v mono" id="grokPack">…</span><span class="sep">·</span><span class="v" id="grokN">…</span>
+    </div>
+    <div class="spon op" id="opBadge">
+      <span class="mk"><svg class="ic"><use href="#i-lock"/></svg></span>
+      <b>1Password SDK JIT</b><span class="sep">·</span><span class="st ok" id="opStatus"><span id="opText">checking…</span></span>
+    </div>
     <div class="spacer"></div>
-    <span id="dbchip" class="chip"><svg class="ic"><use href="#i-db2"/></svg><span id="dbtext">SQLite · Append-Only</span></span>
-    <span id="conn" class="chip bad"><span class="dot"></span><span id="conntext">SSE offline</span></span>
+    <span id="conn" class="sse bad"><span class="dot"></span><span id="conntext">SSE OFFLINE</span></span>
     <div class="picker">
-      <svg class="ic" style="margin-left:6px;color:var(--dim)"><use href="#i-swap"/></svg>
       <select id="packsel" aria-label="Active pack"></select>
       <button id="swap" class="btn primary" type="button">Swap</button>
     </div>
@@ -290,68 +277,42 @@
         <h3>Admin token</h3>
         <input id="admin" type="password" placeholder="contents of .troupe/admin.token" autocomplete="off" spellcheck="false">
         <div class="row"><button id="adminSave" class="btn primary" type="button">Save for this tab</button><button id="adminClear" class="btn" type="button">Clear</button></div>
-        <p>Kept in this tab's sessionStorage only. It is sent as <span class="mono">X-Admin-Token</span> to this server and nowhere else.</p>
+        <p>Kept in this tab's sessionStorage only. Sent as <span style="font-family:var(--mono)">X-Admin-Token</span> to this server and nowhere else.</p>
       </div>
     </div>
   </header>
 
-  <section class="integr" aria-label="Integrations">
-    <div class="badge grok">
-      <div class="mark"><svg class="ic"><use href="#i-bot"/></svg></div>
-      <div class="bt">
-        <div class="t">Grok Bot <small>CAST ORCHESTRATION</small></div>
-        <div class="s" id="grokSub">Active pack: <b>…</b></div>
+  <section class="hero" aria-label="Live action">
+    <div class="spot" id="spot" role="status" aria-live="polite">
+      <span class="kicker" id="spotKicker">LIVE ACTION</span>
+      <div class="big">
+        <div class="l1" id="spotL1">READY</div>
+        <div class="l2" id="spotL2">Waiting for the first action. Mint a lease and watch it travel through the gate.</div>
       </div>
-      <div class="bstat"><div><b id="nAgents">–</b><span>Agents</span></div><div><b id="nEgress">–</b><span>With egress</span></div><div><b>0</b><span>Secrets held</span></div></div>
+      <time id="spotTime"></time>
+      <button id="trapX" class="trapx" type="button" hidden><svg class="ic"><use href="#i-x"/></svg>Dismiss</button>
     </div>
-    <div class="badge op" id="opBadge">
-      <div class="mark"><svg class="ic"><use href="#i-lock"/></svg></div>
-      <div class="bt">
-        <div class="t">1Password SDK JIT <small>op:// JIT</small></div>
-        <div class="st ok" id="opStatus"><span class="dot"></span><span id="opText">checking Service Account…</span></div>
-        <div class="s" id="opSub">Zero Secrets in Agent RAM</div>
-      </div>
-      <div class="bstat"><div><b id="nLeases">–</b><span>Active leases</span></div><div><b id="nSse">–</b><span>Viewers</span></div></div>
-    </div>
-  </section>
-
-  <section class="pipe" aria-label="Request pipeline" id="pipe"></section>
-
-  <div class="decision" id="decision" role="status" aria-live="polite">
-    <span class="lab">LAST DECISION</span>
-    <span class="tx" id="dtext">Waiting for the first event. Mint a lease and the pipeline lights up in real time.</span>
-    <time id="dtime"></time>
-  </div>
-
-  <section id="trap" class="trap" role="alert" hidden>
-    <div class="trap-ic"><svg class="ic"><use href="#i-flame"/></svg></div>
-    <div class="trap-main">
-      <div class="trap-title">COAL TRAP TRIGGERED <span class="code">403 coal_trap_triggered</span></div>
-      <div class="trap-meta" id="trapmeta"></div>
-      <div class="trap-ctx" id="trapctx"></div>
-    </div>
-    <div class="trap-badges"><span id="trapRev">LEASE REVOKED</span><span id="trapPurge">SECRET PURGED FROM RAM</span></div>
-    <button id="trapX" class="trap-x" type="button" aria-label="Dismiss Coal Trap banner"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="stepper" id="stepper" aria-label="Request flow"></div>
   </section>
 
   <main class="main">
     <div class="col">
       <section class="panel castp">
-        <div class="ph"><h2>Active cast</h2><span class="cnt" id="castCnt">0</span><span class="right mono" id="packfile"></span></div>
+        <div class="ph"><h2>Cast</h2><span class="right" id="packfile"></span></div>
         <div class="body"><div class="cast" id="cast"></div></div>
       </section>
       <section class="panel leasep">
-        <div class="ph"><h2>Active leases</h2><span class="cnt" id="leaseCnt">0</span><span class="right">kill switch · break-glass</span></div>
-        <div class="body" id="leaseBody">
+        <div class="ph"><h2>Active leases</h2><span class="right" id="leaseCnt"></span></div>
+        <div class="body" style="flex:none">
           <div id="leases"></div>
-          <div class="bg" id="bgwrap"><div class="ph" style="padding:0 0 6px"><h2>Break-glass queue</h2><span class="cnt" id="bgCnt">0</span></div><div id="bg"></div></div>
+          <div class="bg" id="bgwrap" hidden><h3>Break-glass · needs a human</h3><div id="bg"></div></div>
         </div>
       </section>
     </div>
     <div class="col">
-      <section class="panel stream">
-        <div class="ph"><h2>Live audit stream</h2><span class="cnt" id="evCnt">0</span><span class="right">append-only SQLite WAL + SSE · newest first</span></div>
-        <div class="body" id="feed"></div>
+      <section class="panel" style="flex:1">
+        <div class="ph"><h2>Live timeline</h2><span class="right">append-only · newest first</span></div>
+        <div class="body"><div class="tl" id="feed"></div></div>
       </section>
     </div>
   </main>
@@ -368,10 +329,26 @@ const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag)
 const ic = (name) => { const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true");
   const u = document.createElementNS(SVGNS, "use"); u.setAttribute("href", "#i-" + name); s.append(u); return s; };
 
+/* ---------------- snow (pure CSS, north-pole only) ---------------- */
+(function snow() {
+  const box = $("snow");
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement("i"), size = 3 + Math.random() * 4.5;
+    f.style.left = (Math.random() * 100) + "%";
+    f.style.width = f.style.height = size.toFixed(1) + "px";
+    f.style.opacity = (0.3 + Math.random() * 0.4).toFixed(2);
+    f.style.animationDuration = (11 + Math.random() * 12).toFixed(1) + "s";
+    f.style.animationDelay = (-Math.random() * 22).toFixed(1) + "s";
+    f.style.setProperty("--drift", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+    box.append(f);
+  }
+})();
+
 const adminInput = $("admin");
 const ADMIN_KEY = "turnstile_admin", TRAP_KEY = "turnstile_trap_dismissed";
 adminInput.value = sessionStorage.getItem(ADMIN_KEY) || "";
-let pack = null, health = null, leases = new Map(), skew = 0, feed = [], trapShown = null;
+const nameCache = new Map();
+let pack = null, leases = new Map(), skew = 0, feed = [], trapShown = null;
 let leaseRefs = new Map();
 
 function syncAdminUi() { $("adminBtn").classList.toggle("has", !!adminInput.value.trim()); }
@@ -402,124 +379,183 @@ async function api(path, opts = {}) {
   return data;
 }
 
-/* ---------------- pipeline ---------------- */
-const STAGES = [
-  { t: "Grok Bot Cast", d: "Agent persona · 0 secrets", icon: "bot", brand: "brand-grok", ok: "ACTIVE" },
-  { t: "Opaque Lease", d: "tsl_… · TTL + budget", icon: "ticket", ok: "VALID" },
-  { t: "Coal Trap", d: "Decoy routes checked first", icon: "flame", ok: "CLEAR" },
-  { t: "Policy & Budget", d: "Method + path glob", icon: "shield", ok: "ALLOWED" },
-  { t: "1Password JIT", d: "op:// resolve + scrub", icon: "lock", brand: "brand-op", ok: "RESOLVED" },
-  { t: "Upstream & Audit", d: "Header out only → SQLite WAL", icon: "db", ok: "LOGGED" },
+/* ---------------- names ---------------- */
+function member(id) { return pack && id ? pack.cast.find((m) => m.agent_id === id) : undefined; }
+function nameOf(id) { const m = member(id); return m ? m.character : (nameCache.get(id) || id || "Unknown caller"); }
+function whoOf(id) { const m = member(id) || (nameCache.has(id) ? { character: nameCache.get(id), agent_id: id } : undefined); return m && m.character !== m.agent_id ? m.character + " (" + m.agent_id + ")" : (id || "unknown caller"); }
+function fmtTime(ts) { return new Date((ts || Date.now() / 1000) * 1000).toLocaleTimeString([], { hour12: false }); }
+const routeOf = (ev) => (ev.service ? "/" + ev.service + (ev.path || "") : (ev.path || "")).replace(/\/repos\/[^/]+\/[^/]+/, "/repos/…");
+
+/* ---------------- stepper ---------------- */
+const STEPS = [
+  { t: "Grok Bot Agent", idle: "ready" },
+  { t: "Lease", idle: "opaque token" },
+  { t: "Coal Trap", idle: "decoys first" },
+  { t: "1Password JIT", idle: "op:// resolve" },
+  { t: "Upstream & Audit", idle: "header out only" },
 ];
-const TAGS = { ok: null, bad: "TRIPPED", warn: "REFUSED", skip: "NOT REACHED", info: "SWAPPED", idle: "READY" };
-const stageEls = [];
-(function buildPipe() {
-  const pipe = $("pipe");
-  STAGES.forEach((s, i) => {
-    if (i) pipe.append(el("div", { className: "arrow" }, ic("chev")));
-    const tag = el("span", { className: "tag", textContent: TAGS.idle });
-    const n = el("div", { className: "stage s-idle" + (s.brand ? " " + s.brand : "") },
-      el("span", { className: "n", textContent: "STAGE " + (i + 1) }),
-      el("div", { className: "h" }, ic(s.icon), el("b", { textContent: s.t })),
-      el("div", { className: "d", textContent: s.d }), tag);
-    stageEls.push({ node: n, tag });
-    pipe.append(n);
+const TAGS = { ok: "passed", bad: "tripped", warn: "refused", skip: "not reached", info: "swapped", idle: "" };
+const stepEls = [], linkEls = [];
+(function buildStepper() {
+  const box = $("stepper");
+  STEPS.forEach((s, i) => {
+    if (i) { const l = el("div", { className: "link" }); linkEls.push(l); box.append(l); }
+    const st = el("span", { textContent: s.idle });
+    const n = el("div", { className: "step s-idle" }, el("div", { className: "num", textContent: String(i + 1) }),
+      el("div", { className: "nm" }, el("b", { textContent: s.t }), st));
+    stepEls.push({ node: n, st });
+    box.append(n);
   });
 })();
-function setStage(i, spec) {
-  const [state, tagText, still] = Array.isArray(spec) ? spec : [spec];
-  const { node, tag } = stageEls[i];
-  node.className = node.className.replace(/\bs-(idle|ok|bad|warn|info|skip)\b/g, "").replace(/\b(flash|still)\b/g, "").trim();
+function setStep(i, spec) {
+  const [state, tag] = Array.isArray(spec) ? spec : [spec];
+  const { node, st } = stepEls[i];
+  node.className = node.className.replace(/\b(s-(idle|ok|bad|warn|info|skip)|active)\b/g, "").replace(/\s+/g, " ").trim();
   void node.offsetWidth;
   node.classList.add("s-" + state);
-  if (still) node.classList.add("still");
-  else if (state === "ok" || state === "info" || state === "bad") node.classList.add("flash");
-  tag.textContent = tagText || (state === "ok" ? STAGES[i].ok : TAGS[state]);
+  st.textContent = tag || (state === "idle" ? STEPS[i].idle : TAGS[state]);
 }
-function paintPipe(states, animate) {
-  states.forEach((st, i) => { if (animate) setTimeout(() => setStage(i, st), i * 110); else setStage(i, st); });
+let seq = 0;
+function paintSteps(states, tone, animate, reach) {
+  const my = ++seq;
+  states.forEach((s, i) => setStep(i, animate ? "idle" : s));
+  linkEls.forEach((l) => { l.className = "link"; });
+  const linkState = (i) => {   // connector i joins step i and i+1
+    const a = states[i], b = states[i + 1];
+    const v = (x) => (Array.isArray(x) ? x[0] : x);
+    if (v(b) === "skip") return null;
+    if (v(b) === "bad" || v(a) === "bad") return "bad";
+    if (v(b) === "warn" || v(a) === "warn") return "warn";
+    return tone === "info" ? "info" : "ok";
+  };
+  if (!animate) {
+    linkEls.forEach((l, i) => { const s = linkState(i); if (s) l.classList.add("lit-" + s); });
+    return;
+  }
+  const last = reach;
+  for (let i = 0; i <= last; i++) {
+    setTimeout(() => {
+      if (my !== seq) return;
+      setStep(i, states[i]);
+      stepEls[i].node.classList.add("active");
+      if (i > 0) { const s = linkState(i - 1); if (s) { linkEls[i - 1].classList.add("lit-" + s); } }
+    }, i * 260);
+    if (i < last) setTimeout(() => {
+      if (my !== seq) return;
+      const s = linkState(i) || tone;
+      const l = linkEls[i]; l.classList.remove("run", "run-ok", "run-bad", "run-warn", "run-info"); void l.offsetWidth;
+      l.classList.add("run", "run-" + s);
+    }, i * 260 + 120);
+  }
+  // steps that were skipped still get their dim state once the flow has passed
+  setTimeout(() => { if (my !== seq) return; states.forEach((s, i) => { if ((Array.isArray(s) ? s[0] : s) === "skip") setStep(i, s); });
+    linkEls.forEach((l, i) => { const s = linkState(i); if (s) l.classList.add("lit-" + s); }); }, last * 260 + 420);
 }
 function stageForDenial(ev) {
   const r = String(ev.reason || ""), c = ev.status_code;
   if (c === 401 || r.startsWith("lease_") || r === "unknown_lease") return 1;
-  if (r.startsWith("secret_unavailable")) return 4;
-  if (r.startsWith("upstream_error")) return 5;
-  return 3;
+  if (r.startsWith("secret_unavailable")) return 3;
+  if (r.startsWith("upstream_error")) return 4;
+  return 1;
 }
 const REASONS = {
-  route_not_in_lease: "that route is not in the lease's allowlist",
-  call_budget_exhausted: "the lease's call budget is spent",
-  lease_expired: "the lease's TTL has elapsed",
-  unknown_lease: "the lease token is not recognised",
-  body_too_large: "the request body is too large",
-  unknown_service: "that upstream service is not configured",
-  lease_revoked_during_request: "the lease was revoked mid-request",
-  service_upstream_not_configured: "the upstream for that service is not configured",
+  route_not_in_lease: "route is not in this lease's allowlist",
+  call_budget_exhausted: "call budget is spent",
+  lease_expired: "lease TTL elapsed",
+  unknown_lease: "lease token not recognised",
+  body_too_large: "request body too large",
+  unknown_service: "upstream service not configured",
+  lease_revoked_during_request: "lease revoked mid-request",
+  service_upstream_not_configured: "upstream not configured",
 };
 function plainReason(r) {
   r = String(r || "denied");
-  if (r.startsWith("lease_revoked:")) return "the lease was already revoked (" + r.slice(14) + "), so the token is dead";
-  if (r.startsWith("secret_unavailable")) return "1Password could not resolve the secret, so the call failed closed";
-  if (r.startsWith("upstream_error")) return "the upstream API was unreachable (" + r.slice(15) + ")";
-  if (r.startsWith("path_rejected")) return "the path was rejected as unsafe";
+  if (r.startsWith("lease_revoked:")) return "lease already revoked (" + r.slice(14) + ")";
+  if (r.startsWith("secret_unavailable")) return "1Password could not resolve the secret, failed closed";
+  if (r.startsWith("upstream_error")) return "upstream API unreachable";
+  if (r.startsWith("path_rejected")) return "path rejected as unsafe";
   return REASONS[r] || r;
 }
-const who = (ev) => ev.agent_id || "an unknown caller";
-const reqOf = (ev) => [ev.method, ev.service ? "/" + ev.service + (ev.path || "") : (ev.path || "")].filter(Boolean).join(" ");
+function svcName(ev) { const s = ev.service || (String(ev.path || "").split("/")[1] || ""); return s ? s.charAt(0).toUpperCase() + s.slice(1) : "upstream"; }
 
+/* outcome(ev) -> { states[5], reach, tone, l1, l2(Node|string), title, line2 } */
 function outcome(ev) {
-  const d = ev.detail || {};
+  const d = ev.detail || {}, who = whoOf(ev.agent_id), name = nameOf(ev.agent_id);
   switch (ev.kind) {
     case "proxy_allowed":
-      return { states: ["ok", "ok", "ok", "ok", "ok", "ok"], tone: "ok", label: "ALLOWED",
-        text: who(ev) + " called " + reqOf(ev) + " → " + ev.status_code + ". 1Password resolved the secret just-in-time; it went out as a header only" +
-          (d.max_calls ? " (call " + d.calls_used + "/" + d.max_calls + ")." : ".") };
+      return { states: ["ok", "ok", "ok", "ok", "ok"], reach: 4, tone: "ok",
+        l1: "1PASSWORD JIT ALLOWED", l2: "Resolved op:// → " + svcName(ev) + " " + ev.status_code + " OK · Secret scrubbed from logs & DB",
+        title: "1Password JIT allowed", line2: name + " · " + ev.method + " " + routeOf(ev) + " · secret resolved just-in-time" };
     case "proxy_denied": {
-      const k = stageForDenial(ev), s = ["ok", "ok", "ok", "ok", "ok", "ok"];
-      for (let i = 0; i < 6; i++) s[i] = i < k ? "ok" : i === k ? "warn" : "skip";
-      s[5] = k === 5 ? "warn" : "ok";
-      if (ev.reason === "lease_revoked:coal_trap_triggered") {
-        s[2] = ["bad", "BURNED THE LEASE", true];
-        return { states: s, tone: "bad", label: "REPLAY BLOCKED",
-          text: who(ev) + " replayed the burned token → 401 lease_revoked:coal_trap_triggered. The Coal Trap already killed this lease; the token is dead." };
-      }
-      return { states: s, tone: "warn", label: "DENIED",
-        text: who(ev) + " was refused (" + ev.status_code + ") on " + reqOf(ev) + ": " + plainReason(ev.reason) + "." };
+      if (ev.reason === "lease_revoked:coal_trap_triggered")
+        return { states: ["ok", ["warn", "token dead"], ["bad", "burned the lease"], "skip", "ok"], reach: 2, tone: "bad",
+          l1: "BLOCKED REPLAY", l2: "401 lease_revoked:coal_trap_triggered · Compromised agent locked out",
+          title: "Blocked replay", line2: name + " · " + ev.method + " " + routeOf(ev) + " · burned token refused" };
+      const k = stageForDenial(ev), s = ["ok", "ok", "ok", "ok", "ok"];
+      for (let i = 0; i < 5; i++) s[i] = i < k ? "ok" : i === k ? "warn" : "skip";
+      s[4] = k === 4 ? "warn" : "ok";
+      return { states: s, reach: k === 1 ? 4 : k, tone: "warn",
+        l1: "DENIED · " + ev.status_code, l2: who + " refused on " + ev.method + " " + routeOf(ev) + " · " + plainReason(ev.reason),
+        title: "Request denied", line2: name + " · " + ev.method + " " + routeOf(ev) + " · " + plainReason(ev.reason) };
     }
     case "coal_trap":
-      return { states: ["ok", "ok", "bad", "skip", "skip", "ok"], tone: "bad", label: "COAL TRAP",
-        text: who(ev) + " touched decoy route " + (ev.path || d.target || "?") + ". 403 coal_trap_triggered: lease revoked, cached secret purged, trap written to the audit log." };
+      return { states: ["ok", "ok", "bad", "skip", "ok"], reach: 2, tone: "bad", trap: true,
+        l1: "COAL TRAP TRIPPED", l2: name + " touched " + (ev.path || d.target || "?") + " → 403 · Lease burned & secret purged",
+        title: "Coal Trap tripped", line2: name + " · " + ev.method + " " + (ev.path || d.target || "") + " · lease burned, secret purged" + (d.trigger_context ? " · " + d.trigger_context : "") };
     case "lease_minted":
-      return { states: ["ok", "ok", "skip", "skip", "skip", "skip"], tone: "info", label: "LEASE MINTED",
-        text: who(ev) + " received an opaque lease (" + (d.ttl_s ?? "?") + "s TTL, " + (d.max_calls ?? "?") + " calls). The agent holds a token, never a secret." };
-    case "lease_revoked":
-      return { states: ["ok", "warn", "skip", "skip", "skip", "ok"], tone: "warn", label: "REVOKED",
-        text: "Lease " + (ev.lease_id || "") + (ev.agent_id ? " (" + ev.agent_id + ")" : "") + " was revoked (" + (ev.reason || "unspecified") + "). Its cached secret is gone." };
+      return { states: ["ok", "ok", "skip", "skip", "skip"], reach: 1, tone: "info",
+        l1: "MINTED LEASE", l2: who + " granted " + (d.ttl_s ?? "?") + "s / " + (d.max_calls ?? "?") + " calls · 0 secrets in agent RAM",
+        title: "Lease minted", line2: name + " · " + (d.ttl_s ?? "?") + "s TTL, " + (d.max_calls ?? "?") + " calls · opaque token, 0 secrets in agent RAM" };
+    case "lease_revoked": {
+      const kill = ev.reason === "kill_switch";
+      return { states: ["ok", ["warn", "revoked"], "skip", "skip", "ok"], reach: 1, tone: "warn",
+        l1: kill ? "KILL SWITCH" : "LEASE REVOKED", l2: who + " · " + (ev.reason || "unspecified") + " · cached secret purged",
+        title: kill ? "Kill switch pulled" : "Lease revoked", line2: name + " · " + (ev.reason || "unspecified") + " · token dead, cached secret purged" };
+    }
     case "lease_expired":
-      return { states: ["ok", "warn", "skip", "skip", "skip", "ok"], tone: "warn", label: "EXPIRED",
-        text: "Lease " + (ev.lease_id || "") + " expired (TTL elapsed). Its cached secret was purged." };
-    case "pack_reloaded":
-      return { states: ["info", "skip", "skip", "skip", "skip", "ok"], tone: "info", label: "PACK SWAP",
-        text: "Cast swapped (" + (ev.reason || (d.file || "")) + "). " + ((d.revoked_leases || []).length) + " lease(s) revoked. Same engine, new cast, zero code changes." };
+      return { states: ["ok", ["warn", "expired"], "skip", "skip", "ok"], reach: 1, tone: "warn",
+        l1: "LEASE EXPIRED", l2: who + " · TTL elapsed · cached secret purged",
+        title: "Lease expired", line2: name + " · TTL elapsed · cached secret purged" };
+    case "pack_reloaded": {
+      const file = d.file || "";
+      const n = (d.revoked_leases || []).length;
+      return { states: ["info", "skip", "skip", "skip", "ok"], reach: 0, tone: "info",
+        l1: "PACK SWAPPED", l2: "Active cast switched to " + file + " · " + (n ? n + " previous lease" + (n === 1 ? "" : "s") + " revoked" : "Previous leases were already revoked"),
+        title: "Pack swapped to " + file, line2: (ev.reason || "").replace("->", " → ") + " · " + (n ? n + " lease" + (n === 1 ? "" : "s") + " revoked" : "no active leases to revoke") + " · same engine, new cast" };
+    }
     default:
-      if (String(ev.kind).startsWith("break_glass"))
-        return { states: ["ok", "info", "skip", "skip", "skip", "ok"], tone: "info", label: "BREAK-GLASS",
-          text: "Break-glass " + String(ev.kind).slice(12) + (ev.agent_id ? " for " + ev.agent_id : "") + ". A human decides, one call, 60 seconds." };
+      if (String(ev.kind).startsWith("break_glass")) {
+        const what = String(ev.kind).slice(12);
+        return { states: ["ok", "info", "skip", "skip", "ok"], reach: 1, tone: "info",
+          l1: "BREAK-GLASS " + what.toUpperCase(), l2: who + " · a human decides · one call, 60 seconds",
+          title: "Break-glass " + what, line2: name + (ev.path ? " · " + ev.method + " " + routeOf(ev) : "") + " · " + (ev.reason || "one call, 60 seconds") };
+      }
       return null;
   }
 }
-function applyDecision(ev, animate) {
+function applySpotlight(ev, animate) {
   const o = outcome(ev);
   if (!o) return;
-  paintPipe(o.states, animate);
-  const box = $("decision"); box.className = "decision " + o.tone;
-  box.querySelector(".lab").textContent = o.label;
-  $("dtext").textContent = o.text; $("dtext").title = o.text;
-  $("dtime").textContent = fmtTime(ev.ts);
+  paintSteps(o.states, o.tone, animate, o.reach);
+  const spot = $("spot");
+  spot.classList.remove("arrive");
+  spot.className = "spot " + o.tone;
+  $("spotKicker").textContent = "LIVE ACTION";
+  $("spotL1").textContent = o.l1; $("spotL1").title = o.l1;
+  $("spotL2").textContent = o.l2; $("spotL2").title = o.l2;
+  $("spotTime").textContent = fmtTime(ev.ts);
+  $("trapX").hidden = !o.trap;
+  if (animate) { void spot.offsetWidth; spot.classList.add("arrive"); }
+}
+function idleSpotlight() {
+  $("spot").className = "spot";
+  $("spotL1").textContent = "READY";
+  $("spotL2").textContent = "Waiting for the first action. Mint a lease and watch it travel through the gate.";
+  $("spotTime").textContent = ""; $("trapX").hidden = true;
+  paintSteps(["idle", "idle", "idle", "idle", "idle"], "info", false, 0);
 }
 
-/* ---------------- helpers ---------------- */
-function fmtTime(ts) { return new Date((ts || Date.now() / 1000) * 1000).toLocaleTimeString([], { hour12: false }); }
+/* ---------------- timeline ---------------- */
 function kindInfo(k) {
   if (k === "lease_minted") return ["MINT", "k-mint"];
   if (k === "proxy_allowed") return ["ALLOW", "k-allow"];
@@ -530,101 +566,63 @@ function kindInfo(k) {
   if (k === "pack_reloaded") return ["PACK SWAP", "k-swap"];
   return ["BREAK-GLASS", "k-bg"];
 }
-function detailLine(ev) {
-  const d = ev.detail || {};
-  switch (ev.kind) {
-    case "lease_minted": return "Lease " + (ev.lease_id || "") + " · TTL " + (d.ttl_s ?? "?") + "s · budget " + (d.max_calls ?? "?") + " calls · token shown once, never stored";
-    case "proxy_allowed": {
-      const bits = [];
-      if (d.rule) bits.push("rule " + d.rule.method + " " + d.rule.path);
-      else if (ev.reason) bits.push(ev.reason);
-      if (d.elapsed_ms !== undefined) bits.push(d.elapsed_ms + " ms");
-      if (d.max_calls) bits.push("call " + d.calls_used + "/" + d.max_calls);
-      bits.push("secret injected outbound only" + (d.secret_echo_redacted ? " · echo redacted" : ""));
-      return bits.join(" · ");
-    }
-    case "proxy_denied": return plainReason(ev.reason) + (ev.lease_id ? " · lease " + ev.lease_id : "");
-    case "coal_trap": return "Decoy " + (d.matched || "route") + (d.revoked === false ? "" : " · lease revoked · secret purged") + (d.trigger_context ? " · " + d.trigger_context : "");
-    case "lease_revoked": return "Lease " + (ev.lease_id || "") + " revoked (" + (ev.reason || "unspecified") + ") · cached secret purged";
-    case "lease_expired": return "Lease " + (ev.lease_id || "") + " TTL elapsed · cached secret purged";
-    case "pack_reloaded": return (ev.reason || "") + " · " + ((d.revoked_leases || []).length) + " lease(s) revoked";
-    default: return (ev.reason || "") + (d.request_id ? " · " + d.request_id : "");
-  }
-}
 function evRow(ev, fresh) {
-  const [label, cls] = kindInfo(ev.kind);
-  const req = ev.kind === "pack_reloaded" ? ((ev.detail && ev.detail.file) || "") : reqOf(ev);
+  const [label, cls] = kindInfo(ev.kind), o = outcome(ev);
+  const code = ev.kind === "proxy_denied" && ev.reason === "lease_revoked:coal_trap_triggered" ? 401 : ev.status_code;
   return el("div", { className: "ev " + cls + (fresh ? " fresh" : "") },
-    el("div", { className: "e1" },
-      el("span", { className: "pill", textContent: label }),
-      ev.agent_id ? el("span", { className: "ag", textContent: ev.agent_id }) : null,
-      el("span", { className: "rq", textContent: req, title: req }),
-      ev.status_code ? el("span", { className: "cd", textContent: String(ev.status_code) }) : null,
+    el("div", { className: "e1" }, el("span", { className: "pill", textContent: label }),
+      el("span", { className: "ti", textContent: o.title }),
+      code ? el("span", { className: "cd", textContent: String(code) }) : null,
       el("time", { textContent: fmtTime(ev.ts) })),
-    el("div", { className: "e2", textContent: detailLine(ev), title: detailLine(ev) }));
+    el("div", { className: "e2", textContent: o.line2, title: o.line2 }));
 }
 function renderFeed(freshFirst) {
   const box = $("feed"); box.replaceChildren();
-  if (!feed.length) { box.append(el("div", { className: "empty" }, "No events yet. The stream is append-only and fills as soon as an agent mints a lease or calls ", el("code", { textContent: "/proxy/…" }), ".")); }
+  box.classList.toggle("no-line", !feed.length);
+  if (!feed.length) { box.append(el("div", { className: "empty", textContent: "No actions yet. The timeline fills as soon as an agent mints a lease or calls the proxy." })); return; }
   feed.forEach((ev, i) => box.append(evRow(ev, freshFirst && i === 0)));
-  $("evCnt").textContent = String(feed.length);
 }
 function pushEvent(ev) { feed.unshift(ev); if (feed.length > 200) feed.length = 200; renderFeed(true); }
 
 /* ---------------- pack / cast ---------------- */
-function routeSummary(pol) {
-  if (!pol.routes.length) return "no routes";
-  const r = pol.routes[0];
-  return r.method + " " + r.path + (pol.routes.length > 1 ? "  +" + (pol.routes.length - 1) + " more" : "");
-}
 function renderPack(p) {
   pack = p;
   document.documentElement.dataset.pack = p.pack_id;
-  $("packTitle").textContent = p.title + " (" + p.pack_id + ")";
+  $("packTitle").textContent = p.title;
   $("packfile").textContent = "packs/" + p.file;
-  const egress = p.cast.filter((m) => m.policy).length;
-  const gs = $("grokSub"); gs.replaceChildren("Active pack ", el("b", { className: "mono", textContent: p.file }), " · " + p.cast.length + " agents");
-  $("nAgents").textContent = String(p.cast.length); $("nEgress").textContent = String(egress);
+  $("grokPack").textContent = p.file;
+  $("grokN").textContent = p.cast.length + " agents";
   const sel = $("packsel"); sel.replaceChildren();
   for (const f of p.available) sel.append(el("option", { value: f, textContent: f, selected: f === p.file }));
-  $("castCnt").textContent = String(p.cast.length);
   const box = $("cast"); box.replaceChildren();
+  for (const m of p.cast) nameCache.set(m.agent_id, m.character);
   for (const m of p.cast) {
     const pol = m.policy;
     let badge;
-    if (!pol) badge = el("span", { className: "tagb zero", textContent: "NO EGRESS · ZERO SECRETS" });
-    else if (!pol.secret_configured) badge = el("span", { className: "tagb warn", textContent: "SECRET_REF UNSET" });
-    else if (!pol.service_account_set) badge = el("span", { className: "tagb warn", textContent: "SA MISSING" });
+    if (!pol) badge = el("span", { className: "tagb zero", textContent: "NO EGRESS" });
+    else if (!pol.secret_configured) badge = el("span", { className: "tagb warn", textContent: "SECRET REF UNSET" });
+    else if (!pol.service_account_set) badge = el("span", { className: "tagb warn", textContent: "SERVICE ACCOUNT MISSING" });
     else if (pol.service_account_env !== "OP_SERVICE_ACCOUNT_TOKEN") badge = el("span", { className: "tagb vault", textContent: "ISOLATED VAULT", title: "Own Service Account: " + pol.service_account_env });
-    else badge = el("span", { className: "tagb scoped", textContent: "SCOPED LEASE" });
-    const stats = pol
-      ? el("span", { className: "st2", title: pol.purpose + " · " + routeSummary(pol) + " · SA " + pol.service_account_env },
-          el("b", { textContent: "TTL " + pol.ttl_s + "s" }), " · ", el("b", { textContent: pol.max_calls + " calls" }), " · " + pol.routes.length + " routes" + (pol.canary_routes.length ? " · " + pol.canary_routes.length + " decoys" : ""))
-      : el("span", { className: "st2" }, "approves + audits");
+    else badge = el("span", { className: "tagb scoped", textContent: pol.ttl_s + "s · " + pol.max_calls + " calls", title: pol.purpose });
     box.append(el("div", { className: "card" },
-      el("div", { className: "r1" },
-        el("div", { className: "av", textContent: m.emoji || (m.character || "?").charAt(0) }),
-        el("div", { className: "nmw" }, el("div", { className: "nm", textContent: m.character }), el("div", { className: "rl", textContent: m.role + " · " + m.agent_id }))),
-      el("div", { className: "r2" }, badge, stats)));
+      el("div", { className: "av", textContent: m.emoji || (m.character || "?").charAt(0) }),
+      el("div", { className: "who" }, el("span", { className: "nm", textContent: m.character }),
+        el("span", { className: "rl", textContent: m.role + (m.agent_id !== m.character.toLowerCase().replace(/\s+/g, "-") ? " · " + m.agent_id : "") })),
+      badge));
   }
+  if (feed.length) renderFeed(false);
 }
 
 /* ---------------- health ---------------- */
 function renderHealth(h) {
-  health = h;
   const envs = Object.keys(h.secrets || {}), missing = envs.filter((e) => h.secrets[e] !== "set");
-  const badge = $("opBadge"), st = $("opStatus");
   const ready = missing.length === 0;
-  badge.classList.toggle("warn", !ready);
-  st.className = "st " + (ready ? "ok" : "warn");
-  $("opText").textContent = !envs.length ? "No Service Account needed by this pack" : ready ? "1Password Service Account Ready" : "Fail-Closed (" + missing.join(", ") + " missing)";
-  $("opSub").textContent = "op:// JIT · Zero Secrets in Agent RAM"; $("opSub").title = envs.length ? "Service Accounts: " + envs.join(", ") : "";
-  $("nLeases").textContent = String(h.active_leases); $("nSse").textContent = String(h.sse_subscribers);
-  const mode = String((h.db && h.db.journal_mode) || "?");
-  $("dbtext").textContent = "SQLite " + mode.toUpperCase() + " · Append-Only";
-  $("dbchip").className = "chip " + (h.db && h.db.ok && mode.toLowerCase() === "wal" ? "ok" : "warn");
+  $("opBadge").classList.toggle("warn", !ready);
+  $("opStatus").className = "st " + (ready ? "ok" : "warn");
+  $("opText").textContent = !envs.length ? "No Service Account needed" : ready ? "Ready" : "Fail-Closed · " + missing.join(", ") + " missing";
+  $("opBadge").title = "op:// JIT · Zero secrets in agent RAM" + (envs.length ? " · " + envs.join(", ") : "") + " · SQLite " + String(h.db && h.db.journal_mode || "").toUpperCase();
 }
-async function refreshHealth() { try { renderHealth(await api("/v1/health")); } catch (e) { $("opText").textContent = "health unavailable: " + e.message; $("opStatus").className = "st bad"; } }
+async function refreshHealth() { try { renderHealth(await api("/v1/health")); } catch (e) { $("opText").textContent = "health unavailable"; $("opStatus").className = "st bad"; } }
 
 /* ---------------- leases ---------------- */
 function renderLeases() {
@@ -632,27 +630,29 @@ function renderLeases() {
   const all = [...leases.values()];
   const live = (l) => l.status === "active" && l.expires_at > now;
   all.sort((a, b) => (live(b) - live(a)) || (b.created_at - a.created_at));
-  const rows = all.slice(0, 12);
-  $("leaseCnt").textContent = String(all.filter(live).length);
+  const nLive = all.filter(live).length;
+  $("leaseCnt").textContent = nLive + " active";
+  const rows = nLive ? all.filter(live).slice(0, 6) : all.slice(0, 2);
   const box = $("leases"); box.replaceChildren(); leaseRefs = new Map();
-  if (!rows.length) { box.append(el("div", { className: "empty" }, "No leases yet. Agents get one from ", el("code", { textContent: "POST /v1/leases" }), " (admin).")); return; }
+  if (!rows.length) { box.append(el("div", { className: "empty", textContent: "No leases yet. The admin mints one for an agent; the agent only ever holds an opaque token." })); return; }
   for (const l of rows) {
     const isLive = live(l);
     const status = isLive ? "active" : l.status === "active" ? "expired" : l.status;
-    const kill = el("button", { className: "kill", type: "button", disabled: !isLive }, ic("power"), "Kill switch");
-    kill.onclick = async () => { try { await api("/v1/leases/" + l.lease_id + "/revoke", { method: "POST", admin: true, body: { reason: "kill_switch" } }); toast("Killed " + l.lease_id); } catch (e) { toast(e.message, true); } };
+    const kill = el("button", { className: "kill", type: "button", disabled: !isLive }, ic("power"), "Kill");
+    kill.onclick = async () => { try { await api("/v1/leases/" + l.lease_id + "/revoke", { method: "POST", admin: true, body: { reason: "kill_switch" } }); toast("Killed lease for " + l.agent_id); } catch (e) { toast(e.message, true); } };
     const card = el("div", { className: "lease" + (isLive ? "" : " dead") },
-      el("div", { className: "l1" }, el("span", { className: "ag", textContent: l.agent_id }),
-        el("span", { className: "id", textContent: l.lease_id + (l.break_glass ? " · break-glass" : "") }), el("span", { className: "grow" }),
+      el("div", { className: "l1" }, el("span", { className: "ag", textContent: nameOf(l.agent_id) }),
+        el("span", { className: "aid", textContent: l.agent_id + (l.break_glass ? " · break-glass" : "") }), el("span", { className: "grow" }),
         el("span", { className: "status " + status, textContent: status.toUpperCase() }), isLive ? kill : null));
     if (isLive) {
-      const ttlTxt = el("b"), ttlFill = el("div", { className: "fill" }), callTxt = el("b"), callFill = el("div", { className: "fill" });
-      card.append(el("div", { className: "bars" },
-        el("div", { className: "bar" }, el("div", { className: "bl" }, "TTL", ttlTxt), el("div", { className: "track" }, ttlFill)),
-        el("div", { className: "bar" }, el("div", { className: "bl" }, "Call budget", callTxt), el("div", { className: "track" }, callFill))));
-      leaseRefs.set(l.lease_id, { l, ttlTxt, ttlFill, callTxt, callFill });
+      const ttlNum = el("b"), callNum = el("b"), ttlFill = el("div", { className: "fill" }), callFill = el("div", { className: "fill" });
+      card.append(el("div", { className: "big-num" },
+        el("div", { className: "n" }, ttlNum, el("span", { textContent: "seconds left" })),
+        el("div", { className: "n" }, callNum, el("span", { textContent: "calls left" }))));
+      card.append(el("div", { className: "bars" }, el("div", { className: "track" }, ttlFill), el("div", { className: "track" }, callFill)));
+      leaseRefs.set(l.lease_id, { l, ttlNum, callNum, ttlFill, callFill });
     } else {
-      card.append(el("div", { className: "why", textContent: (l.revoked_reason ? "Reason: " + l.revoked_reason + " · " : "TTL elapsed · ") + l.calls_used + "/" + l.max_calls + " calls used" }));
+      card.append(el("div", { className: "why", textContent: (l.revoked_reason === "coal_trap_triggered" ? "Burned by the Coal Trap" : l.revoked_reason ? "Revoked: " + l.revoked_reason : "TTL elapsed") + " · " + l.calls_used + " of " + l.max_calls + " calls used" }));
     }
     box.append(card);
   }
@@ -663,13 +663,15 @@ function tick() {
   for (const r of leaseRefs.values()) {
     const l = r.l, total = Math.max(1, l.expires_at - l.created_at), left = Math.max(0, l.expires_at - now), pct = left / total * 100;
     if (left <= 0) expired = true;
-    r.ttlTxt.textContent = Math.ceil(left) + "s left"; r.ttlFill.style.width = pct + "%";
-    r.ttlFill.className = "fill" + (left < 10 ? " crit" : pct < 30 ? " low" : "");
+    r.ttlNum.textContent = String(Math.ceil(left));
+    r.ttlNum.className = left < 10 ? "crit" : pct < 30 ? "low" : "";
+    r.ttlFill.style.width = pct + "%"; r.ttlFill.className = "fill" + (left < 10 ? " crit" : pct < 30 ? " low" : "");
     const remain = Math.max(0, l.max_calls - l.calls_used), cp = remain / Math.max(1, l.max_calls) * 100;
-    r.callTxt.textContent = remain + " / " + l.max_calls + " calls left"; r.callFill.style.width = cp + "%";
-    r.callFill.className = "fill" + (remain === 0 ? " crit" : cp < 30 ? " low" : "");
+    r.callNum.textContent = remain + " / " + l.max_calls;
+    r.callNum.className = remain === 0 ? "crit" : cp < 30 ? "low" : "";
+    r.callFill.style.width = cp + "%"; r.callFill.className = "fill" + (remain === 0 ? " crit" : cp < 30 ? " low" : "");
   }
-  if (expired) { setTimeout(loadLeases, 600); }
+  if (expired) setTimeout(loadLeases, 600);
 }
 async function loadLeases() {
   try { const { now, leases: ls } = await api("/v1/leases?limit=50"); skew = now - Date.now() / 1000;
@@ -678,46 +680,28 @@ async function loadLeases() {
 let pending = null;
 function loadLeasesSoon() { clearTimeout(pending); pending = setTimeout(() => { loadLeases(); refreshHealth(); }, 150); }
 
-/* ---------------- break-glass ---------------- */
+/* ---------------- break-glass (shown only when something is pending) ---------------- */
 async function renderBreakGlass() {
   let requests = [];
   try { requests = (await api("/v1/break-glass")).requests; } catch (e) { toast(e.message, true); }
-  const pend = requests.filter((r) => r.status === "pending").length;
-  $("bgCnt").textContent = String(pend);
+  const pend = requests.filter((r) => r.status === "pending");
+  $("bgwrap").hidden = pend.length === 0;
   const box = $("bg"); box.replaceChildren();
-  if (!requests.length) { box.append(el("div", { className: "empty", style: "padding:2px 4px 0" }, "None pending. Agents ask with ", el("code", { textContent: "POST /v1/break-glass" }), "; a human approves one call for 60 seconds.")); return; }
-  for (const r of requests.slice(0, 10)) {
-    const card = el("div", { className: "bgc" },
-      el("div", { className: "l1", style: "display:flex;gap:10px;align-items:center" }, el("b", { textContent: r.agent_id }),
-        el("span", { className: "id mono", style: "color:var(--dim);font-size:12px", textContent: r.request_id }), el("span", { style: "flex:1" }),
-        el("span", { className: "status expired", textContent: r.status.toUpperCase() })),
-      el("div", { className: "mono", style: "font-size:12.5px;margin-top:4px", textContent: r.method + " /" + r.service + r.path }),
-      el("div", { style: "font-size:12.5px;color:var(--dim)", textContent: "Reason: " + r.reason }));
-    if (r.status === "pending") {
-      const ok = el("button", { className: "approve", type: "button", textContent: "Approve (60s, 1 call)" });
-      const no = el("button", { className: "kill", type: "button", textContent: "Deny" });
-      ok.onclick = async () => { try { await api("/v1/break-glass/" + r.request_id + "/approve", { method: "POST", admin: true }); toast("Approved " + r.request_id); renderBreakGlass(); } catch (e) { toast(e.message, true); } };
-      no.onclick = async () => { try { await api("/v1/break-glass/" + r.request_id + "/deny", { method: "POST", admin: true }); toast("Denied " + r.request_id); renderBreakGlass(); } catch (e) { toast(e.message, true); } };
-      card.append(el("div", { className: "row" }, ok, no));
-    }
-    box.append(card);
+  for (const r of pend.slice(0, 5)) {
+    const ok = el("button", { className: "approve", type: "button", textContent: "Approve · 60s, 1 call" });
+    const no = el("button", { className: "kill", type: "button", textContent: "Deny" });
+    ok.onclick = async () => { try { await api("/v1/break-glass/" + r.request_id + "/approve", { method: "POST", admin: true }); toast("Approved " + r.request_id); renderBreakGlass(); } catch (e) { toast(e.message, true); } };
+    no.onclick = async () => { try { await api("/v1/break-glass/" + r.request_id + "/deny", { method: "POST", admin: true }); toast("Denied " + r.request_id); renderBreakGlass(); } catch (e) { toast(e.message, true); } };
+    box.append(el("div", { className: "bgc" },
+      el("div", {}, el("b", { textContent: nameOf(r.agent_id) }), " · " + r.method + " /" + r.service + r.path),
+      el("div", { style: "color:var(--dim);font-size:13.5px", textContent: "Reason: " + r.reason }),
+      el("div", { className: "row" }, ok, no)));
   }
 }
 
-/* ---------------- coal trap banner ---------------- */
-function showTrap(ev, id) {
-  const d = ev.detail || {};
-  trapShown = id === undefined ? "live" : id;
-  $("trap").hidden = false;
-  const meta = $("trapmeta"); meta.replaceChildren(fmtTime(ev.ts) + " · agent ", el("b", { textContent: ev.agent_id || "unknown" }),
-    " hit decoy route ", el("b", { className: "mono", textContent: (ev.method || "") + " " + (ev.path || d.target || "?") }), " · lease " + (ev.lease_id || "none") + " · " + (d.matched || ""));
-  const ctx = d.trigger_context ? "Trigger context: " + d.trigger_context : "Trigger context: (no X-Trigger-Context supplied)";
-  $("trapctx").textContent = ctx; $("trapctx").title = ctx;
-  const revoked = d.revoked !== undefined ? d.revoked : !!ev.lease_id, purged = d.secret_purged !== undefined ? (d.secret_purged || revoked) : !!ev.lease_id;
-  $("trapRev").hidden = !revoked; $("trapPurge").hidden = !purged;
-}
-function hideTrap() { $("trap").hidden = true; trapShown = null; }
-$("trapX").onclick = () => { if (trapShown !== null) sessionStorage.setItem(TRAP_KEY, String(trapShown)); hideTrap(); };
+/* ---------------- coal trap spotlight ---------------- */
+$("trapX").onclick = () => { if (trapShown !== null) sessionStorage.setItem(TRAP_KEY, String(trapShown)); $("trapX").hidden = true;
+  const last = feed.find((e) => e.kind !== "coal_trap"); if (last) applySpotlight(last, false); else idleSpotlight(); };
 
 /* ---------------- load + SSE ---------------- */
 async function refresh() {
@@ -728,10 +712,14 @@ async function refresh() {
     const { events } = await api("/v1/audit?limit=120");   // newest first
     feed = events.filter((e) => outcome(e));
     renderFeed(false);
-    if (feed.length) applyDecision(feed[0], false);
-    // banner only for a trap newer than the latest pack swap and not dismissed
+    if (feed.length) applySpotlight(feed[0], false); else idleSpotlight();
+    // a trap newer than the latest pack swap puts a Dismiss button on the spotlight unless it was dismissed
     const trapEv = events.find((e) => e.kind === "coal_trap"), swapEv = events.find((e) => e.kind === "pack_reloaded");
-    if (trapEv && !(swapEv && swapEv.id > trapEv.id) && sessionStorage.getItem(TRAP_KEY) !== String(trapEv.id)) showTrap(trapEv, trapEv.id); else hideTrap();
+    const top = feed[0];
+    if (trapEv && !(swapEv && swapEv.id > trapEv.id) && sessionStorage.getItem(TRAP_KEY) !== String(trapEv.id) && top &&
+        (top.kind === "coal_trap" || (top.kind === "proxy_denied" && top.reason === "lease_revoked:coal_trap_triggered"))) {
+      trapShown = trapEv.id; $("trapX").hidden = false;
+    }
     await renderBreakGlass();
   } catch (e) { toast(e.message, true); }
 }
@@ -739,8 +727,7 @@ async function refresh() {
 $("swap").onclick = async () => {
   try {
     const r = await api("/v1/pack/reload", { method: "POST", admin: true, body: { pack: $("packsel").value } });
-    toast("Swapped to " + r.pack.pack_id + (r.revoked_leases.length ? " · revoked " + r.revoked_leases.length + " lease(s)" : ""));
-    hideTrap(); renderPack(r.pack);
+    toast("Swapped to " + r.pack.pack_id);
   } catch (e) { toast(e.message, true); }
 };
 
@@ -761,18 +748,18 @@ function normalize(e) {
 let everOpen = false;
 function connect() {
   const es = new EventSource("/v1/events");
-  es.onopen = () => { $("conn").className = "chip ok"; $("conntext").textContent = "SSE LIVE"; if (everOpen) refresh(); everOpen = true; };
-  es.onerror = () => { $("conn").className = "chip bad"; $("conntext").textContent = "SSE reconnecting"; };
+  es.onopen = () => { $("conn").className = "sse"; $("conntext").textContent = "SSE LIVE"; if (everOpen) refresh(); everOpen = true; };
+  es.onerror = () => { $("conn").className = "sse bad"; $("conntext").textContent = "SSE RECONNECTING"; };
   es.onmessage = (m) => {
     let e; try { e = JSON.parse(m.data); } catch (_) { return; }
-    if (e.type === "pack_reloaded") { hideTrap(); refresh(); return; }
+    if (e.type === "pack_reloaded") { trapShown = null; refresh(); return; }
     const ev = normalize(e);
     if (!ev) return;
     // a Coal Trap already writes one audit row, so its follow-up lease_revoked would only duplicate it
     const dup = e.type === "lease_revoked" && e.reason === "coal_trap_triggered";
     if (e.type === "lease_minted") { leases.set(e.lease.lease_id, e.lease); renderLeases(); }
-    if (!dup) { pushEvent(ev); applyDecision(ev, true); }
-    if (e.type === "coal_trap") showTrap(ev);
+    if (!dup) { pushEvent(ev); applySpotlight(ev, true); }
+    if (e.type === "coal_trap") trapShown = "live";
     if (e.type.startsWith("break_glass")) renderBreakGlass();
     if (e.type !== "lease_minted") loadLeasesSoon(); else refreshHealth();
   };
