@@ -161,6 +161,8 @@ curl -s localhost:8787/proxy/github/repos/$TROUPE_REPO/issues -H "X-Lease-Token:
 curl -si localhost:8787/proxy/naughty-list/vip -H "X-Lease-Token: tsl_..."     # 403, lease burned
 ```
 
+**Live demo script (90-120 s, Jam Desktop):** start the server, open the Live Audit Board at http://127.0.0.1:8787/, then run `TROUPE_REPO=owner/repo ./scripts/demo_beats.sh`. It walks four beats (mint a zero-secret lease, an allowed 1Password just-in-time call, the prompt-injection Coal Trap plus lockout, and the one-file pack swap) and pauses with `Press Enter for Beat N...` before each so you can narrate. Add `--auto` to skip the pauses, or `--reset` to reload `north-pole.yaml` at the end.
+
 Or run the whole three-beat story (clean triage, injection attack, recovery) with the bundled agent:
 
 ```bash
