@@ -355,3 +355,10 @@ def main() -> None:  # pragma: no cover - thin CLI wrapper
 if __name__ == "__main__":  # pragma: no cover
     os.environ.setdefault("PYTHONUNBUFFERED", "1")
     main()
+
+
+def __getattr__(name: str) -> Any:
+    """Build the app lazily for uvicorn proxy.app:app, so importing this module has no side effects."""
+    if name == "app":
+        return create_app()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
